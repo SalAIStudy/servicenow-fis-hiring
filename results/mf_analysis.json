@@ -1,0 +1,135 @@
+{
+  "base_kappa": 0.4168131527246407,
+  "structural": [
+    {
+      "variable": "Total IT Experience",
+      "terms": 4,
+      "coverage_gaps": 0,
+      "partition_min": 0.3333,
+      "partition_max": 1.0,
+      "partition_of_unity": false,
+      "crossover_heights": "[0.2, 0.333, 0.333]",
+      "all_terms_reach_1": true,
+      "support_outside_universe": true
+    },
+    {
+      "variable": "Qualification",
+      "terms": 4,
+      "coverage_gaps": 0,
+      "partition_min": 0.75,
+      "partition_max": 1.0,
+      "partition_of_unity": false,
+      "crossover_heights": "[0.429, 0.5, 0.0]",
+      "all_terms_reach_1": true,
+      "support_outside_universe": true
+    },
+    {
+      "variable": "Platform Skill Maturity",
+      "terms": 4,
+      "coverage_gaps": 0,
+      "partition_min": 0.75,
+      "partition_max": 1.0,
+      "partition_of_unity": false,
+      "crossover_heights": "[0.429, 0.5, 0.0]",
+      "all_terms_reach_1": true,
+      "support_outside_universe": true
+    },
+    {
+      "variable": "Communication Skills",
+      "terms": 4,
+      "coverage_gaps": 0,
+      "partition_min": 0.75,
+      "partition_max": 1.0,
+      "partition_of_unity": false,
+      "crossover_heights": "[0.429, 0.5, 0.0]",
+      "all_terms_reach_1": true,
+      "support_outside_universe": true
+    },
+    {
+      "variable": "Analytical & Problem Solving",
+      "terms": 4,
+      "coverage_gaps": 0,
+      "partition_min": 0.75,
+      "partition_max": 1.0,
+      "partition_of_unity": false,
+      "crossover_heights": "[0.429, 0.5, 0.0]",
+      "all_terms_reach_1": true,
+      "support_outside_universe": true
+    }
+  ],
+  "perturbation": [
+    {
+      "perturbation": "+/-1.0% of range",
+      "mean_decision_change": 0.0138,
+      "worst_decision_change": 0.0214,
+      "mean_abs_score_shift": 0.0036,
+      "kappa_mean": 0.4198,
+      "kappa_min": 0.4032,
+      "kappa_max": 0.4417
+    },
+    {
+      "perturbation": "+/-2.5% of range",
+      "mean_decision_change": 0.025,
+      "worst_decision_change": 0.0449,
+      "mean_abs_score_shift": 0.0087,
+      "kappa_mean": 0.4031,
+      "kappa_min": 0.3782,
+      "kappa_max": 0.4394
+    },
+    {
+      "perturbation": "+/-5.0% of range",
+      "mean_decision_change": 0.0441,
+      "worst_decision_change": 0.0662,
+      "mean_abs_score_shift": 0.016,
+      "kappa_mean": 0.3933,
+      "kappa_min": 0.342,
+      "kappa_max": 0.453
+    },
+    {
+      "perturbation": "+/-10.0% of range",
+      "mean_decision_change": 0.102,
+      "worst_decision_change": 0.1389,
+      "mean_abs_score_shift": 0.0332,
+      "kappa_mean": 0.3725,
+      "kappa_min": 0.3159,
+      "kappa_max": 0.4189
+    }
+  ],
+  "output_width": [
+    {
+      "sigma": 0.1,
+      "distinct_scores": 154,
+      "exactly_half": 130,
+      "decision_change_vs_base": 0.0513,
+      "kappa": 0.4072
+    },
+    {
+      "sigma": 0.13,
+      "distinct_scores": 152,
+      "exactly_half": 130,
+      "decision_change_vs_base": 0.0256,
+      "kappa": 0.4182
+    },
+    {
+      "sigma": 0.17,
+      "distinct_scores": 153,
+      "exactly_half": 130,
+      "decision_change_vs_base": 0.0,
+      "kappa": 0.4168
+    },
+    {
+      "sigma": 0.2,
+      "distinct_scores": 152,
+      "exactly_half": 131,
+      "decision_change_vs_base": 0.0171,
+      "kappa": 0.4032
+    },
+    {
+      "sigma": 0.25,
+      "distinct_scores": 129,
+      "exactly_half": 153,
+      "decision_change_vs_base": 0.0598,
+      "kappa": 0.3604
+    }
+  ]
+}

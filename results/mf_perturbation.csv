@@ -1,0 +1,5 @@
+perturbation,mean_decision_change,worst_decision_change,mean_abs_score_shift,kappa_mean,kappa_min,kappa_max
++/-1.0% of range,0.0138,0.0214,0.0036,0.4198,0.4032,0.4417
++/-2.5% of range,0.025,0.0449,0.0087,0.4031,0.3782,0.4394
++/-5.0% of range,0.0441,0.0662,0.016,0.3933,0.342,0.453
++/-10.0% of range,0.102,0.1389,0.0332,0.3725,0.3159,0.4189

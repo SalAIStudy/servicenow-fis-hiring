@@ -1,0 +1,121 @@
+label_id,profile_id,stratum,rater_1,rater_2,reference_label,basis
+C095,P163,Fresher x Expert,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C017,P179,Fresher x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C102,P138,Fresher x Developing,CONSIDER,CONSIDER,CONSIDER,both raters
+C099,P092,Fresher x Beginner,CONSIDER,CONSIDER,CONSIDER,both raters
+C001,P093,Fresher x Beginner,REJECT,REJECT,REJECT,both raters
+C073,P025,Mid-Level x Beginner,REJECT,REJECT,REJECT,R3 no platform skill past 1yr
+C010,P304,Mid-Level x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C003,P097,Fresher x Beginner,REJECT,CONSIDER,CONSIDER,R4 fresher with some platform exposure
+C059,P132,Fresher x Developing,REJECT,CONSIDER,CONSIDER,R4 fresher with some platform exposure
+C037,P057,Architect x Expert,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C007,P441,Senior x Proficient,CONSIDER,CONSIDER,CONSIDER,R1 senior comms floor
+C030,P395,Senior x Expert,RECOMMEND,RECOMMEND,RECOMMEND,R1x expert platform skill overrides
+C036,P275,Mid-Level x Expert,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C076,P185,Mid-Level x Beginner,REJECT,REJECT,REJECT,both raters
+C100,P282,Mid-Level x Proficient,CONSIDER,CONSIDER,CONSIDER,both raters
+C069,P276,Mid-Level x Expert,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C089,P358,Senior x Beginner,REJECT,CONSIDER,REJECT,R3 no platform skill past 1yr
+C118,P191,Mid-Level x Beginner,CONSIDER,CONSIDER,CONSIDER,both raters
+C088,P468,Senior x Proficient,CONSIDER,RECOMMEND,CONSIDER,R1 senior comms floor
+C055,P023,Fresher x Developing,RECOMMEND,RECOMMEND,RECOMMEND,"R2 junior, strong analytical"
+C031,P306,Mid-Level x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C016,P064,Architect x Expert,RECOMMEND,CONSIDER,RECOMMEND,R1x expert platform skill overrides
+C061,P247,Mid-Level x Developing,CONSIDER,CONSIDER,CONSIDER,both raters
+C079,P005,Fresher x Beginner,CONSIDER,CONSIDER,REJECT,R0 fresher with no platform exposure
+C062,P281,Mid-Level x Proficient,CONSIDER,CONSIDER,CONSIDER,R1 senior comms floor
+C023,P135,Fresher x Developing,CONSIDER,CONSIDER,CONSIDER,both raters
+C022,P099,Fresher x Beginner,CONSIDER,REJECT,REJECT,R0 fresher with no platform exposure
+C063,P114,Fresher x Beginner,CONSIDER,CONSIDER,REJECT,R3 no platform skill past 1yr
+C040,P136,Fresher x Developing,REJECT,CONSIDER,CONSIDER,R4 fresher with some platform exposure
+C119,P017,Senior x Expert,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C078,P183,Mid-Level x Beginner,CONSIDER,REJECT,REJECT,R3 no platform skill past 1yr
+C114,P327,Mid-Level x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C029,P241,Mid-Level x Developing,CONSIDER,CONSIDER,CONSIDER,both raters
+C057,P133,Fresher x Developing,CONSIDER,CONSIDER,CONSIDER,both raters
+C105,P267,Mid-Level x Expert,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C043,P087,Architect x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C052,P071,Architect x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C084,P180,Mid-Level x Beginner,REJECT,REJECT,REJECT,both raters
+C021,P307,Mid-Level x Proficient,RECOMMEND,CONSIDER,CONSIDER,R1 senior comms floor
+C053,P301,Mid-Level x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C066,P265,Mid-Level x Expert,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C050,P182,Mid-Level x Beginner,REJECT,REJECT,REJECT,R3 no platform skill past 1yr
+C103,P053,Architect x Expert,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C012,P049,Architect x Expert,RECOMMEND,CONSIDER,RECOMMEND,R1x expert platform skill overrides
+C042,P037,Architect x Developing,CONSIDER,REJECT,CONSIDER,R1 senior comms floor
+C032,P255,Mid-Level x Expert,CONSIDER,CONSIDER,CONSIDER,both raters
+C070,P181,Mid-Level x Beginner,REJECT,REJECT,REJECT,R3 no platform skill past 1yr
+C112,P224,Mid-Level x Developing,CONSIDER,CONSIDER,CONSIDER,both raters
+C104,P102,Fresher x Beginner,CONSIDER,REJECT,REJECT,R3 no platform skill past 1yr
+C108,P411,Senior x Expert,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C113,P094,Fresher x Beginner,CONSIDER,CONSIDER,CONSIDER,both raters
+C097,P001,Architect x Beginner,REJECT,REJECT,REJECT,R3 no platform skill past 1yr
+C067,P195,Mid-Level x Beginner,CONSIDER,CONSIDER,CONSIDER,both raters
+C047,P249,Mid-Level x Developing,RECOMMEND,CONSIDER,CONSIDER,R1 senior comms floor
+C048,P256,Mid-Level x Expert,CONSIDER,CONSIDER,CONSIDER,both raters
+C098,P344,Mid-Level x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C107,P091,Architect x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C019,P380,Senior x Developing,RECOMMEND,CONSIDER,CONSIDER,"R2 non-junior, strong analytical"
+C091,P095,Fresher x Beginner,REJECT,REJECT,REJECT,R3 no platform skill past 1yr
+C094,P104,Fresher x Beginner,CONSIDER,CONSIDER,CONSIDER,both raters
+C086,P085,Architect x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C039,P103,Fresher x Beginner,CONSIDER,CONSIDER,REJECT,R3 no platform skill past 1yr
+C027,P216,Mid-Level x Developing,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C074,P319,Mid-Level x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C120,P131,Fresher x Developing,CONSIDER,CONSIDER,CONSIDER,both raters
+C020,P330,Mid-Level x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C106,P266,Mid-Level x Expert,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C009,P303,Mid-Level x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C004,P220,Mid-Level x Developing,RECOMMEND,CONSIDER,CONSIDER,"R2 non-junior, strong analytical"
+C101,P146,Fresher x Developing,CONSIDER,CONSIDER,CONSIDER,both raters
+C060,P118,Fresher x Beginner,RECOMMEND,CONSIDER,REJECT,R3 no platform skill past 1yr
+C051,P187,Mid-Level x Beginner,CONSIDER,CONSIDER,REJECT,R3 no platform skill past 1yr
+C111,P117,Fresher x Beginner,CONSIDER,CONSIDER,CONSIDER,both raters
+C054,P280,Mid-Level x Proficient,CONSIDER,CONSIDER,CONSIDER,both raters
+C006,P041,Architect x Developing,RECOMMEND,CONSIDER,CONSIDER,"R2 non-junior, strong analytical"
+C110,P312,Mid-Level x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C041,P283,Mid-Level x Proficient,CONSIDER,CONSIDER,CONSIDER,both raters
+C090,P164,Fresher x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C115,P356,Senior x Beginner,REJECT,CONSIDER,REJECT,R3 no platform skill past 1yr
+C008,P137,Fresher x Developing,RECOMMEND,CONSIDER,CONSIDER,R4 fresher with some platform exposure
+C015,P155,Fresher x Developing,RECOMMEND,CONSIDER,RECOMMEND,"R2 junior, strong analytical"
+C045,P036,Architect x Developing,REJECT,CONSIDER,CONSIDER,R1 senior comms floor
+C087,P445,Senior x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C058,P100,Fresher x Beginner,CONSIDER,CONSIDER,CONSIDER,both raters
+C011,P067,Architect x Proficient,CONSIDER,CONSIDER,CONSIDER,R1 senior comms floor
+C096,P291,Mid-Level x Proficient,CONSIDER,CONSIDER,CONSIDER,both raters
+C028,P184,Mid-Level x Beginner,REJECT,REJECT,REJECT,R3 no platform skill past 1yr
+C024,P054,Architect x Expert,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C080,P333,Mid-Level x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C065,P105,Fresher x Beginner,CONSIDER,REJECT,REJECT,R3 no platform skill past 1yr
+C044,P338,Mid-Level x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C071,P096,Fresher x Beginner,REJECT,REJECT,REJECT,R3 no platform skill past 1yr
+C068,P032,Architect x Beginner,REJECT,REJECT,REJECT,both raters
+C018,P211,Mid-Level x Developing,CONSIDER,CONSIDER,CONSIDER,"R2 non-junior, strong analytical"
+C109,P407,Senior x Expert,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C117,P366,Senior x Developing,CONSIDER,CONSIDER,CONSIDER,both raters
+C116,P385,Senior x Developing,CONSIDER,CONSIDER,CONSIDER,both raters
+C085,P204,Mid-Level x Beginner,CONSIDER,CONSIDER,REJECT,R3 no platform skill past 1yr
+C038,P007,Fresher x Developing,CONSIDER,CONSIDER,CONSIDER,both raters
+C075,P450,Senior x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C002,P101,Fresher x Beginner,CONSIDER,CONSIDER,CONSIDER,both raters
+C013,P386,Senior x Developing,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C035,P217,Mid-Level x Developing,RECOMMEND,CONSIDER,CONSIDER,"R2 non-junior, strong analytical"
+C005,P080,Architect x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C046,P158,Fresher x Developing,RECOMMEND,CONSIDER,CONSIDER,"R2 non-junior, strong analytical"
+C033,P008,Mid-Level x Beginner,REJECT,REJECT,REJECT,R3 no platform skill past 1yr
+C049,P318,Mid-Level x Proficient,RECOMMEND,CONSIDER,CONSIDER,R1 senior comms floor
+C093,P084,Architect x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C025,P345,Mid-Level x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C083,P417,Senior x Expert,RECOMMEND,CONSIDER,RECOMMEND,R1x expert platform skill overrides
+C072,P376,Senior x Developing,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C034,P452,Senior x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C077,P134,Fresher x Developing,RECOMMEND,CONSIDER,CONSIDER,R4 fresher with some platform exposure
+C014,P413,Senior x Expert,RECOMMEND,RECOMMEND,RECOMMEND,R1x expert platform skill overrides
+C056,P115,Fresher x Beginner,CONSIDER,CONSIDER,REJECT,R3 no platform skill past 1yr
+C082,P455,Senior x Proficient,RECOMMEND,RECOMMEND,RECOMMEND,both raters
+C092,P205,Mid-Level x Developing,REJECT,REJECT,REJECT,both raters
+C081,P042,Architect x Developing,CONSIDER,CONSIDER,CONSIDER,"R2 non-junior, strong analytical"
+C064,P098,Fresher x Beginner,REJECT,CONSIDER,REJECT,R3 no platform skill past 1yr
+C026,P440,Senior x Proficient,RECOMMEND,CONSIDER,CONSIDER,R1 senior comms floor

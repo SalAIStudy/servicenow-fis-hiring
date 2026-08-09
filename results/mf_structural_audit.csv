@@ -1,0 +1,6 @@
+variable,terms,coverage_gaps,partition_min,partition_max,partition_of_unity,crossover_heights,all_terms_reach_1,support_outside_universe
+Total IT Experience,4,0,0.3333,1.0,False,"[0.2, 0.333, 0.333]",True,True
+Qualification,4,0,0.75,1.0,False,"[0.429, 0.5, 0.0]",True,True
+Platform Skill Maturity,4,0,0.75,1.0,False,"[0.429, 0.5, 0.0]",True,True
+Communication Skills,4,0,0.75,1.0,False,"[0.429, 0.5, 0.0]",True,True
+Analytical & Problem Solving,4,0,0.75,1.0,False,"[0.429, 0.5, 0.0]",True,True

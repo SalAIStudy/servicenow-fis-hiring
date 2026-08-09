@@ -1,0 +1,22 @@
+|--- skill <= 1.35
+|   |--- experience_years <= 0.95
+|   |   |--- qualification <= 2.50
+|   |   |   |--- class: CONSIDER
+|   |   |--- qualification >  2.50
+|   |   |   |--- class: REJECT
+|   |--- experience_years >  0.95
+|   |   |--- communication <= 3.10
+|   |   |   |--- class: REJECT
+|   |   |--- communication >  3.10
+|   |   |   |--- class: CONSIDER
+|--- skill >  1.35
+|   |--- skill <= 2.65
+|   |   |--- communication <= 3.45
+|   |   |   |--- class: CONSIDER
+|   |   |--- communication >  3.45
+|   |   |   |--- class: RECOMMEND
+|   |--- skill >  2.65
+|   |   |--- analytical <= 1.50
+|   |   |   |--- class: CONSIDER
+|   |   |--- analytical >  1.50
+|   |   |   |--- class: RECOMMEND

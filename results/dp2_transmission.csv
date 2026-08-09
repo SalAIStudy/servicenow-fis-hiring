@@ -1,0 +1,5 @@
+skill_band,n,decisions_changed
+Beginner (<1.45),92,0.0978
+Developing (1.45-2.5),128,0.0547
+Proficient (2.5-3.55),170,0.1176
+Expert (>=3.55),78,0.1667
