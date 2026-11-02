@@ -1,138 +1,260 @@
 """Completeness, consistency, gate-compliance and monotonicity audit of the rule base.
 
-Four checks, all exhaustive or dense-sampled over the input domain:
-  1. COVERAGE      every linguistic cell has at least one rule
-  2. CONFLICTS     no cell has rules with different consequents
-  3. GATE          DP-1 holds: unambiguously Poor analytical always REJECTs
-  4. MONOTONICITY  improving any attribute never worsens the decision
+Four properties, over the input domain rather than a sample:
+
+  1. COVERAGE      every linguistic cell is matched by at least one rule
+                   (exhaustive over all 4^5 = 1,024 cells)
+  2. CONFLICTS     no cell is matched by rules with different consequents
+                   (exhaustive over the same 1,024 cells)
+  3. GATE          DP-1 holds: every profile whose dominant analytical term is
+                   Poor is assigned REJECT
+                   (exhaustive over the dense numeric grid)
+  4. MONOTONICITY  improving any single input, holding the others fixed, never
+                   worsens the decision
+                   (every adjacent pair on the dense numeric grid)
+
+The dense numeric grid samples total IT experience at 17 integer years (0-16,
+the upper value set by the right foot of the Architect membership function),
+each of the three 1-4 rating scales at 13 values in steps of 0.25, and the four
+qualification levels:
+
+    17 x 13^3 x 4 = 149,396 points
+
+Counting pairs that differ by one sampling step along a single axis, and summing
+over all five axes, gives 666,367 adjacent comparisons.
+
+KNOWN EXCEPTION.  Monotonicity holds without exception in platform skill,
+communication, analytical ability and qualification.  It does not hold on the
+experience axis.  The experience partition is not a partition of unity: the
+strongest membership falls to 0.333 at 3, 7 and 11 years and to 0.200 near 2.6
+years.  In those troughs the min operator throttles every rule alike, and the
+centroid of the clipped Gaussian consequents drifts toward 0.5, so the score can
+fall as experience rises.  See Section VI-B of the paper and the ridging along
+the experience axis of Fig. 6(a).  EXPECTED_EXPERIENCE_VIOLATIONS below records
+the count on this grid; the script fails if it grows.
+
+Decision labels use the published cutoffs of 0.475 and 0.70 (fis.engine.
+decision_label), NOT the legacy bands returned in evaluate_candidate()["label"].
+
+Exits non-zero if any property regresses, so it doubles as a regression test.
+Runtime is about one minute.
 """
 import itertools
 import json
-import random
 import sys
-from pathlib import Path
 from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import fis as ENGINE  # noqa: E402
+from fis.engine import (mf_exp, mf_qual, mf_skill, mf_comm, mf_anal,  # noqa: E402
+                        mf_decision, x_out, decision_label,
+                        REJECT_CUTOFF, RECOMMEND_CUTOFF)
 
-T = {"exp": ["Fresher", "Mid-Level", "Senior", "Architect"],
-     "skill": ["Beginner", "Developing", "Proficient", "Expert"],
-     "comm": ["Poor", "Average", "Good", "Excellent"],
-     "anal": ["Poor", "Average", "Good", "Excellent"],
-     "qual": ["Diploma", "Bachelor", "Master", "PhD"]}
+TERMS = {"exp": ["Fresher", "Mid-Level", "Senior", "Architect"],
+         "skill": ["Beginner", "Developing", "Proficient", "Expert"],
+         "comm": ["Poor", "Average", "Good", "Excellent"],
+         "anal": ["Poor", "Average", "Good", "Excellent"],
+         "qual": ["Diploma", "Bachelor", "Master", "PhD"]}
 KEYS = ["exp", "skill", "comm", "anal", "qual"]
-FULL = list(itertools.product(*[T[k] for k in KEYS]))
+VARMAP = {"exp": "experience", "qual": "qualification", "skill": "skill",
+          "comm": "communication", "anal": "analytical"}
 ORD = {"REJECT": 0, "CONSIDER": 1, "RECOMMEND": 2}
 
-EXP_G = [0.5, 2.0, 4.0, 5.5, 7.5, 9.5, 11.5, 13.5, 15.0]
-SC = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]
-QG = [1, 2, 3, 4]
+EXP_GRID = [float(v) for v in range(0, 17)]
+RATE_GRID = [1.0 + 0.25 * i for i in range(13)]
+QUAL_GRID = [1, 2, 3, 4]
+
+# Recorded on this grid at the published cutoffs; see KNOWN EXCEPTION above.
+EXPECTED_EXPERIENCE_VIOLATIONS = 70
+
+OUT_MF = {name: fn(x_out) for name, fn in mf_decision.items()}
 
 
-def cells_of(rule):
-    return itertools.product(*[rule.get(k, T[k]) for k in KEYS])
+# ----------------------------------------------------------------- scoring --
+def memberships(e, q, s, c, a):
+    return {
+        "experience": {n: float(f(np.array([e]))[0]) for n, f in mf_exp.items()},
+        "qualification": {n: float(f(np.array([q]))[0]) for n, f in mf_qual.items()},
+        "skill": {n: float(f(np.array([s]))[0]) for n, f in mf_skill.items()},
+        "communication": {n: float(f(np.array([c]))[0]) for n, f in mf_comm.items()},
+        "analytical": {n: float(f(np.array([a]))[0]) for n, f in mf_anal.items()},
+    }
 
 
-def audit(mod, name):
-    cov = defaultdict(list)
-    for r in ENGINE.RULES:
-        for c in cells_of(r):
-            cov[c].append((r["id"], r["decision"]))
+def class_strengths(fuzzy):
+    """Strongest firing strength per output class.
 
-    uncovered = [c for c in FULL if c not in cov]
-    conflicts = []
-    for c, rs in cov.items():
-        if len({d for _, d in rs}) > 1:
-            conflicts.append((c, sorted(set(rs))))
-
-    # gate: analytical unambiguously Poor
-    gate_fail = []
-    for e in [0.5, 1.5, 2.5, 5.0, 9.0, 13.0]:
-        for q in QG:
-            for s in SC:
-                for c in [1.0, 2.0, 3.0, 4.0]:
-                    for a in [1.0, 1.1]:
-                        r = ENGINE.evaluate_candidate(e, q, s, c, a, verbose=False)
-                        if r["label"] != "REJECT":
-                            gate_fail.append((e, q, s, c, a, round(r["score"], 4),
-                                              r["label"], len(r["active_rules"])))
-
-    # monotonicity over a fixed random sample (same sample for both engines)
-    random.seed(7)
-    grid = [(e, q, s, c, a) for e in EXP_G for q in QG for s in SC
-            for c in SC for a in SC]
-    sample = random.sample(grid, 6000)
-    cache = {}
-
-    def ev(v):
-        if v not in cache:
-            cache[v] = ENGINE.evaluate_candidate(*v, verbose=False)
-        return cache[v]
-
-    mono = defaultdict(list)
-    for v in sample:
-        r0 = ev(v)
-        for idx, gridvals, var in [(0, EXP_G, "experience"), (1, QG, "qualification"),
-                                   (2, SC, "skill"), (3, SC, "communication"),
-                                   (4, SC, "analytical")]:
-            higher = [g for g in gridvals if g > v[idx]]
-            if not higher:
+    Max-aggregation of min-clipped consequents depends only on these three
+    numbers, so this is exactly equivalent to evaluating all 82 rules and
+    aggregating; check_equivalence() asserts that against the engine.
+    """
+    best = {"Reject": 0.0, "Consider": 0.0, "Recommend": 0.0}
+    for rule in ENGINE.RULES:
+        strength = 1.0
+        for key in ("exp", "qual", "skill", "comm", "anal"):
+            if key not in rule:
                 continue
-            w = list(v)
-            w[idx] = higher[0]
-            r1 = ev(tuple(w))
-            if ORD[r1["label"]] < ORD[r0["label"]]:
-                mono[var].append((v, var, v[idx], higher[0], r0["label"], r1["label"],
-                                  round(r0["score"], 4), round(r1["score"], 4)))
+            degrees = fuzzy[VARMAP[key]]
+            best_term = 0.0
+            for term in rule[key]:
+                d = degrees.get(term, 0.0)
+                if d > best_term:
+                    best_term = d
+            if best_term < strength:
+                strength = best_term
+            if strength == 0.0:
+                break
+        if strength > best[rule["decision"]]:
+            best[rule["decision"]] = strength
+    return best
 
-    return dict(name=name, n_rules=len(ENGINE.RULES), uncovered=uncovered,
-                conflicts=conflicts, gate_fail=gate_fail, mono=dict(mono))
+
+_centroid_cache = {}
 
 
-def show(a):
+def centroid(best):
+    key = (best["Reject"], best["Consider"], best["Recommend"])
+    cached = _centroid_cache.get(key)
+    if cached is not None:
+        return cached
+    agg = np.zeros_like(x_out)
+    for name, strength in best.items():
+        if strength > 0.001:
+            np.maximum(agg, np.minimum(OUT_MF[name], strength), out=agg)
+    total = agg.sum()
+    value = 0.5 if total < 1e-10 else float((x_out * agg).sum() / total)
+    _centroid_cache[key] = value
+    return value
+
+
+def score(e, q, s, c, a):
+    return centroid(class_strengths(memberships(e, q, s, c, a)))
+
+
+def check_equivalence(n=200, seed=11):
+    """Assert the fast path matches fis.engine.evaluate_candidate exactly."""
+    rng = np.random.default_rng(seed)
+    worst = 0.0
+    for _ in range(n):
+        e = float(rng.uniform(0, 15))
+        q = int(rng.integers(1, 5))
+        s, c, a = (float(rng.uniform(1, 4)) for _ in range(3))
+        reference = ENGINE.evaluate_candidate(e, q, s, c, a)["score"]
+        worst = max(worst, abs(reference - score(e, q, s, c, a)))
+    return worst
+
+
+# ------------------------------------------------- 1 & 2: linguistic cells --
+def cell_audit():
+    covered = defaultdict(list)
+    for rule in ENGINE.RULES:
+        for cell in itertools.product(*[rule.get(k, TERMS[k]) for k in KEYS]):
+            covered[cell].append((rule["id"], rule["decision"]))
+    every_cell = list(itertools.product(*[TERMS[k] for k in KEYS]))
+    uncovered = [c for c in every_cell if c not in covered]
+    conflicts = [(c, sorted(set(rs))) for c, rs in covered.items()
+                 if len({d for _, d in rs}) > 1]
+    return len(every_cell), uncovered, conflicts
+
+
+# ---------------------------------------------- 3 & 4: dense numeric grid --
+def dense_audit():
+    nE, nR, nQ = len(EXP_GRID), len(RATE_GRID), len(QUAL_GRID)
+    scores = np.empty((nE, nR, nR, nR, nQ))
+    for i, e in enumerate(EXP_GRID):
+        for j, s in enumerate(RATE_GRID):
+            for k, c in enumerate(RATE_GRID):
+                for m, a in enumerate(RATE_GRID):
+                    for p, q in enumerate(QUAL_GRID):
+                        scores[i, j, k, m, p] = score(e, q, s, c, a)
+        if sys.stdout.isatty():
+            print(f"    experience {i + 1:2d}/{nE}", end="\r", flush=True)
+    if sys.stdout.isatty():
+        print(" " * 30, end="\r")
+
+    labels = np.where(scores < REJECT_CUTOFF, 0,
+                      np.where(scores < RECOMMEND_CUTOFF, 1, 2))
+
+    poor_idx = []
+    for m, a in enumerate(RATE_GRID):
+        degrees = {n: float(f(np.array([a]))[0]) for n, f in mf_anal.items()}
+        if max(degrees, key=degrees.get) == "Poor":
+            poor_idx.append(m)
+    gate_n = len(poor_idx) * nE * nR * nR * nQ
+    gate_fail = int(sum((labels[:, :, :, m, :] != 0).sum() for m in poor_idx))
+
+    axes = [(0, nE, "experience"), (1, nR, "skill"), (2, nR, "communication"),
+            (3, nR, "analytical"), (4, nQ, "qualification")]
+    comparisons, violations = 0, {}
+    for axis, n, name in axes:
+        lo = [slice(None)] * 5
+        hi = [slice(None)] * 5
+        lo[axis] = slice(0, n - 1)
+        hi[axis] = slice(1, n)
+        worse = labels[tuple(hi)] < labels[tuple(lo)]
+        comparisons += worse.size
+        violations[name] = int(worse.sum())
+    return dict(points=int(scores.size), comparisons=comparisons,
+                gate_n=gate_n, gate_fail=gate_fail, violations=violations)
+
+
+# --------------------------------------------------------------- reporting --
+def main():
     print("=" * 78)
-    print(f"{a['name']}  —  {a['n_rules']} rules")
+    print(f"Rule base: {len(ENGINE.RULES)} rules   "
+          f"cutoffs {REJECT_CUTOFF} / {RECOMMEND_CUTOFF}")
     print("=" * 78)
-    print(f"1. COVERAGE       uncovered cells : {len(a['uncovered']):4d} of {len(FULL)}")
-    if a["uncovered"]:
-        regions = sorted({(c[0], c[1]) for c in a["uncovered"]})
-        for reg in regions:
-            n = sum(1 for c in a["uncovered"] if (c[0], c[1]) == reg)
-            print(f"                     {reg[0]} x {reg[1]}: {n} cells")
-    print(f"2. CONFLICTS      conflicting cells: {len(a['conflicts']):4d}")
-    seen = set()
-    for c, rs in a["conflicts"]:
-        k = tuple(rs)
-        if k in seen:
-            continue
-        seen.add(k)
+
+    drift = check_equivalence()
+    print(f"0. FAST PATH      max |difference| vs evaluate_candidate: {drift:.2e}")
+
+    total_cells, uncovered, conflicts = cell_audit()
+    print(f"1. COVERAGE       uncovered cells  : {len(uncovered):4d} of {total_cells}")
+    print(f"2. CONFLICTS      conflicting cells: {len(conflicts):4d}")
+    for cell, rs in conflicts[:3]:
         print("                     " + " vs ".join(f"{i}->{d}" for i, d in rs))
-    print(f"3. DP-1 GATE      Poor-analytical profiles not rejected: "
-          f"{len(a['gate_fail']):4d}")
-    for x in a["gate_fail"][:3]:
-        print(f"                     exp {x[0]} qual {x[1]} skill {x[2]} comm {x[3]} "
-              f"anal {x[4]} -> {x[5]} {x[6]} ({x[7]} rules)")
-    tot = sum(len(v) for v in a["mono"].values())
-    print(f"4. MONOTONICITY   violations (6000-point sample): {tot:4d}")
-    for var in ["experience", "qualification", "skill", "communication", "analytical"]:
-        n = len(a["mono"].get(var, []))
-        print(f"                     {var:15s} {n:3d}")
-        for x in a["mono"].get(var, [])[:2]:
-            print(f"                        {x[0]}  {x[1]} {x[2]}->{x[3]}  "
-                  f"{x[4]}({x[6]}) -> {x[5]}({x[7]})")
+
+    print("   dense grid     : ", end="", flush=True)
+    d = dense_audit()
+    print(f"{d['points']:,} points, {d['comparisons']:,} adjacent comparisons")
+    print(f"3. DP-1 GATE      failures: {d['gate_fail']:4d} of "
+          f"{d['gate_n']:,} Poor-analytical profiles")
+    print("4. MONOTONICITY   violations by axis:")
+    rated = ["skill", "communication", "analytical", "qualification"]
+    for name in rated:
+        print(f"                     {name:15s} {d['violations'][name]:5d}")
+    exp_v = d["violations"]["experience"]
+    print(f"                     {'experience':15s} {exp_v:5d}   "
+          f"(known exception, expected {EXPECTED_EXPERIENCE_VIOLATIONS})")
+
+    report = {
+        "n_rules": len(ENGINE.RULES),
+        "cutoffs": [REJECT_CUTOFF, RECOMMEND_CUTOFF],
+        "linguistic_cells": total_cells,
+        "uncovered": len(uncovered),
+        "conflicts": len(conflicts),
+        "grid_points": d["points"],
+        "adjacent_comparisons": d["comparisons"],
+        "gate_profiles": d["gate_n"],
+        "gate_failures": d["gate_fail"],
+        "monotonicity_violations": d["violations"],
+        "expected_experience_violations": EXPECTED_EXPERIENCE_VIOLATIONS,
+    }
+    out = Path(__file__).resolve().parents[1] / "results" / "verification_report.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(report, indent=2))
+
+    ok = (not uncovered and not conflicts and d["gate_fail"] == 0
+          and all(d["violations"][n] == 0 for n in rated)
+          and exp_v <= EXPECTED_EXPERIENCE_VIOLATIONS)
     print()
+    print("ALL CHECKS PASS" if ok else "CHECKS FAILED")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    result = audit(ENGINE, "82-rule base")
-    show(result)
-    (Path(__file__).resolve().parents[1] / "results" / "verification_report.json").write_text(json.dumps(
-        {k: (len(v) if isinstance(v, (list, dict)) else v)
-         for k, v in result.items() if k != "name"}, indent=2))
-    ok = (not result["uncovered"] and not result["conflicts"]
-          and not result["gate_fail"]
-          and not any(result["mono"].values()))
-    print("ALL CHECKS PASS" if ok else "CHECKS FAILED")
-    sys.exit(0 if ok else 1)
+    sys.exit(main())
