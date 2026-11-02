@@ -16,9 +16,13 @@ analytical ability.
 
 The contribution is verification rather than construction. The rule base is shown
 to be complete over all 1,024 linguistic cells, free of conflicting consequents,
-compliant with its non-compensable analytical gate, and monotone in every input
-across 666,367 adjacent comparisons on a dense numeric grid. `verification/`
-re-establishes all four properties from scratch in a few minutes.
+compliant with its non-compensable analytical gate, and monotone in four of its
+five inputs across 666,367 adjacent comparisons on a dense numeric grid.
+Monotonicity does not hold on the experience axis: that partition is not a
+partition of unity, and the troughs near 3, 7 and 11 years let the defuzzified
+score fall as experience rises. The mechanism, the affected region and the
+expected count are documented in `verification/verify_rulebase.py`, which
+re-establishes all four properties from scratch in about a minute.
 
 No parameter is fitted to data. The system requires no labelled outcomes to
 deploy, which is the practical claim the evaluation is built to test.
@@ -51,7 +55,7 @@ results/               regenerated outputs, committed for comparison
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python verification/verify_rulebase.py    # Table V   (~3 min)
+python verification/verify_rulebase.py    # Table V   (~1 min)
 python evaluation/baselines.py            # Tables VII, VIII  (~6 min)
 python evaluation/mf_sensitivity.py       # Tables II, III
 python evaluation/fairness.py             # Section X
@@ -62,7 +66,9 @@ python figures/make_figures.py            # Fig. 8
 want to confirm the corpus itself rather than take it as given.
 
 Expected results are committed under `results/`. `verify_rulebase.py` exits
-non-zero if any of the four properties fails, so it works as a regression test.
+non-zero if coverage, consistency or the DP-1 gate regresses, if monotonicity
+breaks in any of the four rated inputs, or if the documented experience-axis
+exception grows beyond its recorded count, so it works as a regression test.
 
 ## Using the engine
 
@@ -120,9 +126,9 @@ analytical ability the practitioners progressed nine. These are findings about
 the difference between stated policy and case-by-case judgement, not defects to
 be corrected away.
 
-The labels record the judgement of two practitioners in a single organisational
-context. They are not realised hiring outcomes, and results derived from them
-should not be read as predictive validity.
+The labels record the judgement of two practitioners, one from each of two
+organisations. They are not realised hiring outcomes, and results derived from
+them should not be read as predictive validity.
 
 ## The corpus
 
@@ -152,6 +158,11 @@ out-of-fold predictions:
 | Decision tree (full) | yes | 0.805 | 0.699 | 0.805 | 491 | 1,478 |
 | Logistic regression | yes | 0.792 | 0.681 | 0.782 | 648 | 1,441 |
 | **Proposed framework** | **no** | 0.608 | 0.417 | 0.614 | **0** | **0** |
+
+The monotonicity and gate columns are measured on the 13,720-point comparison
+grid of Section IX-C, where every method is audited at identical points. On the
+finer grid of Section VI the proposed framework shows violations on the
+experience axis only; see `verification/verify_rulebase.py`.
 
 The framework does not lead on agreement, and the paper says so. The supervised
 comparators are fitted directly to the labels they are then scored against, while
