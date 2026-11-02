@@ -1,7 +1,22 @@
 {
   "n_rules": 82,
+  "cutoffs": [
+    0.475,
+    0.7
+  ],
+  "linguistic_cells": 1024,
   "uncovered": 0,
   "conflicts": 0,
-  "gate_fail": 0,
-  "mono": 0
+  "grid_points": 149396,
+  "adjacent_comparisons": 666367,
+  "gate_profiles": 22984,
+  "gate_failures": 0,
+  "monotonicity_violations": {
+    "experience": 70,
+    "skill": 0,
+    "communication": 0,
+    "analytical": 0,
+    "qualification": 0
+  },
+  "expected_experience_violations": 70
 }
