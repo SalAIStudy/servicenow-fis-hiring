@@ -1,4 +1,4 @@
-# A Fuzzy Logic-based Decision Support Framework for Niche Technology Professional Hiring
+# A Verified Fuzzy Logic Decision Support Framework for Niche Technology Professional Hiring in ServiceNow
 
 Reference implementation and full evaluation pipeline for the paper *"A Fuzzy
 Logic-based Decision Support Framework for Niche Technology Professional Hiring:
@@ -173,7 +173,9 @@ data.
 
 ## Citation
 
-Citation details will be added once the paper appears in the proceedings.
+Salma Areef Syed and J. B. Simha, "A Verified Fuzzy Logic Decision Support Framework
+for Niche Technology Professional Hiring in ServiceNow," 2026 IEEE International
+Conference on Future Machine Learning and Data Science (FMLDS), Kobe, Japan, 2026.
 
 ## Licence
 
